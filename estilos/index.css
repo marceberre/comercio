@@ -1,0 +1,469 @@
+ body {
+     font-family: 'Segoe UI', sans-serif;
+     background-color: #f4f6f9;
+     margin: 0;
+     padding: 20px;
+     color: #333;
+ }
+
+ h1 {
+     text-align: center;
+     color: #2c3e50;
+     margin-bottom: 20px;
+ }
+
+ /* Contenedor de Filtros */
+ .seccion-filtros {
+     max-width: 800px;
+     margin: 0 auto 40px auto;
+     background: white;
+     padding: 20px;
+     border-radius: 12px;
+     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+ }
+
+ .barra-busqueda {
+     display: flex;
+     gap: 10px;
+     margin-bottom: 15px;
+ }
+
+ .input-busqueda {
+     flex-grow: 1;
+     padding: 12px;
+     border: 1px solid #ccc;
+     border-radius: 8px;
+     font-size: 1rem;
+ }
+
+ .btn-buscar {
+     background-color: #3498db;
+     color: white;
+     border: none;
+     padding: 0 20px;
+     border-radius: 8px;
+     font-size: 1rem;
+     cursor: pointer;
+     font-weight: bold;
+ }
+
+ /* Botones de Categorías */
+ .contenedor-categorias {
+     display: flex;
+     flex-wrap: wrap;
+     gap: 10px;
+     align-items: center;
+ }
+
+ .btn-cat {
+     text-decoration: none;
+     padding: 8px 16px;
+     background-color: #e0e0e0;
+     color: #333;
+     border-radius: 20px;
+     font-size: 0.9rem;
+     font-weight: 500;
+     transition: all 0.2s;
+ }
+
+ .btn-cat:hover {
+     background-color: #d0d0d0;
+ }
+
+ .btn-cat.activo {
+     background-color: #2c3e50;
+     color: white;
+ }
+
+ .btn-limpiar {
+     background-color: #e74c3c;
+     color: white;
+ }
+
+ .btn-limpiar:hover {
+     background-color: #c0392b;
+ }
+
+ /* Grid de Tarjetas */
+ .grid-productos {
+     display: grid;
+     /* Bajamos de 280px a 200px para que entren más columnas por fila */
+     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+     gap: 15px;
+     /* Más compacto */
+     max-width: 1200px;
+     margin: 0 auto;
+ }
+
+ .enlace-tarjeta {
+     text-decoration: none;
+     color: inherit;
+     display: block;
+ }
+
+ .tarjeta-producto {
+     background-color: #fff;
+     border-radius: 8px;
+     /* Un poco más sutil */
+     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+     overflow: hidden;
+     display: flex;
+     flex-direction: column;
+     height: 100%;
+     transition: transform 0.2s ease, box-shadow 0.2s ease;
+     position: relative;
+ }
+
+ .enlace-tarjeta:hover .tarjeta-producto {
+     transform: translateY(-4px);
+     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+ }
+
+ .contenedor-imagen {
+     width: 100%;
+     height: 140px;
+     /* Bajamos de 220px a 140px */
+     margin: 0;
+     padding: 0;
+ }
+
+ .contenedor-imagen img {
+     width: 80%;
+     height: 80%;
+     object-fit: cover;
+ }
+
+ /* Etiqueta flotante de categoría en la foto */
+ .badge-categoria {
+     position: absolute;
+     top: 8px;
+     left: 8px;
+     background: rgba(44, 62, 80, 0.85);
+     color: white;
+     padding: 3px 8px;
+     border-radius: 20px;
+     font-size: 0.7rem;
+     font-weight: bold;
+     text-transform: uppercase;
+     z-index: 10;
+ }
+
+ .contenido-tarjeta {
+     padding: 12px;
+     /* Bajamos de 20px a 12px */
+     display: flex;
+     flex-direction: column;
+     flex-grow: 1;
+ }
+
+ .titulo-producto {
+     font-size: 0.95rem;
+     /* Bajamos de 1.2rem a 0.95rem */
+     font-weight: 600;
+     margin: 0 0 4px 0;
+     color: #2c3e50;
+     /* Si el título es muy largo, añade "..." en una sola línea automáticamente */
+     white-space: nowrap;
+     overflow: hidden;
+     text-overflow: ellipsis;
+ }
+
+ .descripcion-producto {
+     font-size: 0.8rem;
+     /* Bajamos de 0.9rem a 0.8rem */
+     color: #666;
+     line-height: 1.3;
+     margin: 0 0 10px 0;
+     flex-grow: 1;
+ }
+
+ .info-financiera {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     border-top: 1px solid #f1f2f6;
+     padding-top: 10px;
+ }
+
+ .precio-producto {
+     font-size: 1.15rem;
+     /* Bajamos de 1.4rem a 1.15rem */
+     font-weight: bold;
+     color: #2ecc71;
+ }
+
+ .stock-etiqueta {
+     font-size: 0.7rem;
+     /* Un pelín más pequeño */
+     padding: 3px 6px;
+     border-radius: 4px;
+     font-weight: bold;
+ }
+
+ .con-stock {
+     background-color: #e8f8f5;
+     color: #117a65;
+ }
+
+ .sin-stock {
+     background-color: #ffad96;
+     color: #78281f;
+ }
+
+ .sin-productos {
+     text-align: center;
+     grid-column: 1 / -1;
+     padding: 40px;
+     color: #7f8c8d;
+     font-size: 1.2rem;
+ }
+
+ .grupo-input {
+     position: relative;
+     flex-grow: 1;
+     display: flex;
+     align-items: center;
+ }
+
+ .input-busqueda {
+     width: 100%;
+     padding: 12px 40px 12px 16px;
+     /* 40px a la derecha para que el texto no se monte sobre la X */
+     border: 1px solid #ccc;
+     border-radius: 8px;
+     font-size: 1rem;
+     box-sizing: border-box;
+     /* Asegura que el padding no rompa el ancho */
+     outline: none;
+     transition: border-color 0.2s;
+ }
+
+ .input-busqueda:focus {
+     border-color: #3498db;
+ }
+
+ /* El botón 'X' posicionado absolutamente dentro del cuadro */
+ .btn-X-interna {
+     position: absolute;
+     right: 14px;
+     color: #95a5a6;
+     /* Gris suave elegante */
+     text-decoration: none;
+     font-size: 1rem;
+     font-weight: bold;
+     cursor: pointer;
+     transition: color 0.2s;
+     user-select: none;
+ }
+
+ .btn-X-interna:hover {
+     color: #e74c3c;
+     /* Cambia a rojo al pasar el ratón */
+ }
+
+ .btn-buscar {
+     background-color: #3498db;
+     color: white;
+     border: none;
+     padding: 0 24px;
+     border-radius: 8px;
+     font-size: 1rem;
+     cursor: pointer;
+     font-weight: bold;
+     transition: background-color 0.2s;
+ }
+
+ .btn-buscar:hover {
+     background-color: #2980b9;
+ }
+
+ .formulario-filtros {
+     display: flex;
+     gap: 15px;
+     flex-wrap: wrap;
+     /* Hace que se adapte automáticamente a pantallas móviles */
+ }
+
+
+ .grupo-input-buscar {
+     position: relative;
+     flex: 2 1 300px;
+     /* Toma mayor espacio de forma proporcional */
+     display: flex;
+     align-items: center;
+ }
+
+ .input-busqueda {
+     width: 100%;
+     padding: 12px 40px 12px 16px;
+     border: 1px solid #ccc;
+     border-radius: 8px;
+     font-size: 1rem;
+     box-sizing: border-box;
+     outline: none;
+     transition: border-color 0.2s;
+ }
+
+ .input-busqueda:focus,
+ .select-categoria:focus {
+     border-color: #3498db;
+ }
+
+ .btn-X-interna {
+     position: absolute;
+     right: 14px;
+     color: #95a5a6;
+     text-decoration: none;
+     font-size: 1rem;
+     font-weight: bold;
+     cursor: pointer;
+     transition: color 0.2s;
+     user-select: none;
+ }
+
+ .btn-X-interna:hover {
+     color: #e74c3c;
+ }
+
+ /* El nuevo selector de categorías adaptado al tamaño de la barra */
+ .select-categoria {
+     flex: 1 1 200px;
+     padding: 12px;
+     border: 1px solid #ccc;
+     border-radius: 8px;
+     font-size: 1rem;
+     background-color: #fff;
+     outline: none;
+     cursor: pointer;
+     transition: border-color 0.2s;
+ }
+
+ .btn-buscar {
+     background-color: #3498db;
+     color: white;
+     border: none;
+     padding: 12px 28px;
+     border-radius: 8px;
+     font-size: 1rem;
+     cursor: pointer;
+     font-weight: bold;
+     transition: background-color 0.2s;
+     flex-grow: 0;
+ }
+
+ .btn-buscar:hover {
+     background-color: #2980b9;
+ }
+
+ .btn-limpiar-todo {
+     background-color: #e74c3c;
+     color: white;
+     text-decoration: none;
+     padding: 12px 20px;
+     border-radius: 8px;
+     font-size: 1rem;
+     font-weight: bold;
+     display: inline-flex;
+     align-items: center;
+     transition: background-color 0.2s;
+ }
+
+ .btn-limpiar-todo:hover {
+     background-color: #c0392b;
+ }
+
+ /* --- Estilos para la Paginación del Catálogo Público --- */
+ .paginacion-publica {
+     display: flex;
+     justify-content: center;
+     gap: 10px;
+     margin: 50px auto 20px auto;
+     max-width: 1200px;
+ }
+
+ .btn-pag-pub {
+     padding: 10px 18px;
+     background-color: white;
+     color: #2c3e50;
+     text-decoration: none;
+     border-radius: 25px;
+     /* Formato redondeado tipo píldora muy de catálogo actual */
+     font-size: 0.95rem;
+     font-weight: 600;
+     border: 1px solid #e1e8ed;
+     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+     transition: all 0.2s ease;
+ }
+
+ .btn-pag-pub:hover {
+     background-color: #3498db;
+     color: white;
+     border-color: #3498db;
+     transform: translateY(-2px);
+     /* Pequeña animación de elevación */
+ }
+
+ .btn-pag-pub.activa {
+     background-color: #2c3e50;
+     color: white;
+     border-color: #2c3e50;
+     cursor: default;
+     transform: none;
+ }
+
+ /* --- Estilos de la Barra de Navegación Superior (Navbar) --- */
+ .navbar-superior {
+     background-color: #ffffff;
+     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+     padding: 15px 30px;
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     position: sticky;
+     /* Hace que la barra te acompañe al hacer scroll hacia abajo */
+     top: 0;
+     z-index: 1000;
+     /* Asegura que siempre quede por encima de las fotos del catálogo */
+ }
+
+ .navbar-marca {
+     font-size: 1.4rem;
+     font-weight: bold;
+     color: #2c3e50;
+     text-decoration: none;
+     display: flex;
+     align-items: center;
+     gap: 8px;
+ }
+
+ .navbar-menu {
+     display: flex;
+     gap: 20px;
+     align-items: center;
+ }
+
+ .navbar-enlace {
+     color: #7f8c8d;
+     text-decoration: none;
+     font-weight: 600;
+     font-size: 0.95rem;
+     transition: color 0.2s ease;
+ }
+
+ .navbar-enlace:hover {
+     color: #2c3e50;
+ }
+
+ /* Estilo especial destacado para el botón de Administración */
+ .btn-nav-admin {
+     background-color: #3498db;
+     color: white !important;
+     padding: 8px 16px;
+     border-radius: 6px;
+     font-weight: bold;
+     transition: background-color 0.2s ease;
+ }
+
+ .btn-nav-admin:hover {
+     background-color: #2980b9;
+ }
