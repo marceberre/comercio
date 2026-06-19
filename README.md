@@ -83,7 +83,7 @@ Cliente no logueado:
     Iniciar sesión
     Registrarse
 
-        ![alt text](img/image-6.png)
+![alt text](img/image11.png)    
 
 - Puede filtrar por
     Título
@@ -113,13 +113,13 @@ Cliente no logueado:
             Ver su correo electrónico
             Editar su nombre, apellido, móvil y dirección de entrega
 
-            ![alt text](img/image-7.png)
+        ![alt text](img/image-7.png)
 
             Ver detalles de pedidos. Para ver artículos de un pedido hay que clicar en el ID
 
-            ![alt text](img/image-8.png)
+        ![alt text](img/image-8.png)
 
-            ![alt text](img/image-9.png)
+        ![alt text](img/image-9.png)
 
         Ver un saludo personalizado
         Cerrar sesión
